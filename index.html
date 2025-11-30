@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nikhil M | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #111827;
+      --card: #020617;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    nav a {
+      margin-left: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      gap: 2rem;
+      padding: 2rem 0 1.5rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #020617, #020617 60%, #111827);
+      border-radius: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-value {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    section {
+      margin-top: 2.25rem;
+    }
+
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .meta-row {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    ul {
+      list-style: disc;
+      margin-left: 1.1rem;
+      margin-top: 0.25rem;
+      font-size: 0.86rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      color: #bfdbfe;
+    }
+
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem 1.5rem;
+    }
+
+    .skills-columns h4 {
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .skills-columns ul {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .skills-columns li {
+      font-size: 0.86rem;
+    }
+
+    .contact-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-list {
+      font-size: 0.88rem;
+    }
+
+    .contact-list div {
+      margin-bottom: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 800px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .skills-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .skills-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">NIKHIL&nbsp;M</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div>
+        <div class="hero-title">BCA Graduate &amp; Aspiring Cloud / Web Developer</div>
+        <div class="hero-subtitle">
+          Entry-level developer with hands-on exposure to
+          <strong>AWS, Web Development, and Data Analytics</strong>. Looking for
+          opportunities to build, deploy and optimize real-world applications.
+        </div>
+
+        <div class="pill-row">
+          <span class="pill">BCA • 2022–2025 • The Oxford College of Science</span>
+          <span class="pill">AWS (EC2 • VPC • S3 • IAM)</span>
+          <span class="pill">Web Dev: HTML • CSS • JS</span>
+          <span class="pill">Data: Excel • Tableau</span>
+        </div>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="#contact"
+          >
+            Contact Me
+          </a>
+          <a
+            class="btn btn-ghost"
+            href="https://www.linkedin.com/in/nikhil-connect"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View LinkedIn
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          Based in Bangalore • Open to Internships &amp; Full-time Roles
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>At a Glance</h3>
+        <div class="hero-card-row">
+          <div>
+            <div class="hero-label">Degree</div>
+            <div class="hero-value">BCA (2022–2025)</div>
+            <div class="hero-label" style="margin-top: 0.6rem;">Location</div>
+            <div class="hero-value">Bangalore, India</div>
+          </div>
+          <div>
+            <div class="hero-label">Focus Areas</div>
+            <div class="hero-value">
+              Web Development<br />
+              AWS Cloud<br />
+              Data Analytics
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-heading">Internships &amp; Training</div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Magic Bus India Foundation</h3>
+          <div class="card-sub">AWS Intern • Sep 2025 – Nov 2025</div>
+          <div class="meta-row">AWS: EC2 • VPC • S3 • IAM • DBMS</div>
+          <ul>
+            <li>Configured EC2 instances, VPC and security groups.</li>
+            <li>Worked with S3 for storage and static website hosting.</li>
+            <li>Practised IAM for secure identity and access management.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">AWS</span>
+            <span class="tag">Cloud</span>
+            <span class="tag">EC2</span>
+            <span class="tag">VPC</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Prinston Smart Engineers</h3>
+          <div class="card-sub">Web Development Intern • Mar 2025 – Apr 2025</div>
+          <div class="meta-row">HTML • CSS • JavaScript • Responsive UI</div>
+          <ul>
+            <li>Developed basic responsive web pages and layouts.</li>
+            <li>Practised structuring clean, semantic HTML &amp; CSS.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Deloitte Australia (Forage)</h3>
+          <div class="card-sub">Data Analytics Job Simulation • Sep 2025</div>
+          <div class="meta-row">Excel • Tableau • Forensic Technology</div>
+          <ul>
+            <li>Completed a Deloitte virtual data analytics simulation.</li>
+            <li>Created dashboards in Tableau to present key insights.</li>
+            <li>Used Excel to classify data and support business decisions.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Excel</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">Analytics</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Certifications</h3>
+          <div class="card-sub">IBM &amp; Other Programs</div>
+          <ul>
+            <li>IBM – Artificial Intelligence Fundamentals</li>
+            <li>IBM – Cybersecurity Fundamentals</li>
+            <li>IBM – Information Technology Fundamentals</li>
+            <li>Prinston – Web Development</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">AI Basics</span>
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">IT Fundamentals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-heading">Projects</div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Hotel Booking Website</h3>
+          <div class="card-sub">Web Development</div>
+          <div class="meta-row">HTML • CSS • JavaScript • Responsive Design</div>
+          <ul>
+            <li>Built a hotel booking interface for room search &amp; selection.</li>
+            <li>Designed responsive layout for both desktop and mobile.</li>
+            <li>Focused on clean UI and simple user flow for booking.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Front-end</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>AWS Cloud Hosting &amp; VPC Setup</h3>
+          <div class="card-sub">Cloud Project</div>
+          <div class="meta-row">AWS EC2 • VPC • S3 • IAM</div>
+          <ul>
+            <li>Created EC2 instances and configured VPC with subnets.</li>
+            <li>Set up routing and security groups for controlled access.</li>
+            <li>Hosted static website assets using Amazon S3.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">AWS</span>
+            <span class="tag">VPC</span>
+            <span class="tag">EC2</span>
+            <span class="tag">S3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-heading">Skills Overview</div>
+      <div class="skills-columns">
+        <div>
+          <h4>Technical</h4>
+          <ul>
+            <li>AWS: EC2, VPC, S3, IAM, DBMS</li>
+            <li>Web: HTML, CSS, JavaScript (Basics)</li>
+            <li>Data Tools: Excel, Tableau</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Foundations</h4>
+          <ul>
+            <li>Artificial Intelligence Fundamentals</li>
+            <li>Cybersecurity Basics</li>
+            <li>IT Fundamentals</li>
+            <li>Git (Basic)</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Soft Skills</h4>
+          <ul>
+            <li>Problem Solving &amp; Analytical Thinking</li>
+            <li>Teamwork &amp; Communication</li>
+            <li>Adaptability &amp; Fast Learning</li>
+          </ul>
+        </div>
+      </div>
+
+      <section style="margin-top: 1.5rem;">
+        <div class="section-heading" style="margin-bottom: 0.4rem;">
+          Languages
+        </div>
+        <div class="pill-row">
+          <span class="pill">English</span>
+          <span class="pill">Kannada</span>
+          <span class="pill">Telugu</span>
+          <span class="pill">Hindi</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-heading">Contact</div>
+      <div class="contact-card">
+        <div>
+          <p>
+            Open to roles in <strong>Web Development</strong>, <strong>AWS
+            Cloud</strong>, and <strong>Data Analytics</strong>.  
+            Feel free to reach out for opportunities, internships or
+            collaborations.
+          </p>
+        </div>
+        <div class="contact-list">
+          <div>Email: <a href="mailto:nikhil1.connect@gmail.com">nikhil1.connect@gmail.com</a></div>
+          <div>Phone: <a href="tel:+918971311708">+91 89713 111 708</a></div>
+          <div>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/nikhil-connect" target="_blank" rel="noopener noreferrer">
+              linkedin.com/in/nikhil-connect
+            </a>
+          </div>
+          <div>Location: Bangalore, India</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Nikhil M · Portfolio
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
